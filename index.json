@@ -15,6 +15,23 @@
       "title": "ETHDILITHIUM inverse NTT in 33,087 gas with q-multiple packing and one offset per column",
       "status": "credited",
       "points": "650",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "4900",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "4900",
+        "problem": "pq-ratchets",
+        "returned_points": "980",
+        "total_award_budgets": "70315",
+        "total_awarded": "70315",
+        "total_impact_points": "0",
+        "total_initial_points": "70315",
+        "total_note_points": "165",
+        "total_reserved_points": "0",
+        "total_returned_points": "14030",
+        "transferable": false
+      },
       "awardBudget": "650",
       "initialPaid": "520",
       "impactReserve": "130",
@@ -33,9 +50,9 @@
       "dependencies": [],
       "report": "reports/pr-673-4333da315983-42a6ad18c887.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/49175528421",
-      "updatedAt": "2026-12-13T23:05:56.188Z",
+      "updatedAt": "2026-12-13T23:05:59.702Z",
       "commentId": 7682095388,
-      "needsResume": true
+      "needsResume": false
     },
     {
       "id": "pr-651-737eb2135360-3cde23e9744d",
