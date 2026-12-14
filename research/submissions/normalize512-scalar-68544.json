@@ -1,0 +1,28 @@
+{
+  "schema_version": 3,
+  "problem": "pq-ratchets",
+  "kind": "algorithm",
+  "title": "ethfalcon-normalize512-evm: memory-window scalar lanes + one-mul centering at 68,544 exec_gas",
+  "claim": "ETHFALCON falcon_normalize (n=512, q=12289) runs in 68,544 exec_gas worst-case on successful Prague calls, down from the credited frontier 72,404 and the 301,812 reference, via separate s2/diff loops over the 32 compact words with overlapping memory-window lane loads, reference-shaped SWAR range flags, one-multiplication centering (negc = q*cond - x, square accumulated), and addmod diff coefficients identical in term shape to the reference. Runtime 817 B (cap 989).",
+  "novelty": "Compared with the credited memwindow rung (72,404): constants built arithmetically from C1=sum 2^(32i) and kept stack-resident, hand-scheduled stack machine as verbatim Yul, one-mul centering replacing the two-branch centered select, and split s2/diff loops so each range flag is accumulated once in reference shape.",
+  "prior_art": [],
+  "research_direction": "Scalar lane scheduling with memory-window loads and arithmetic centering for FALCON norm verification",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Credited frontier checked via pnp list (72,404, pr-219); open PR titles scanned (claims 24,115-68,303, code not read or reused). Candidate designed from the Reference.sol semantics and measured with the checker concrete interpreter; 68,544 clears the rung threshold 69,404 against the credited frontier."
+  },
+  "evidence": {
+    "kind": "ratchet",
+    "artifact_path": "research/artifacts/normalize512-scalar-68544.json",
+    "reproduce": "pnp check research/submissions/normalize512-scalar-68544.json rebuilds the bytecode from artifact.source with solc 0.8.37+commit.f401782d (--evm-version prague --metadata-hash none --no-cbor-metadata --optimize --optimize-runs 10000 --bin-runtime) and, with python3 + z3 + anvil, runs the local evm-equivalence-v1 diagnostic; pnp export-source research/artifacts/normalize512-scalar-68544.json extracts the verified upstream-ready source; pnp preflight PR_NUMBER --wait runs the pinned isolated checker.",
+    "ratchet": "ethfalcon-normalize512-evm"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe1F12dA2267C30350a2d479d1433BbdB50E22C07",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original hand-scheduled Yul/bytecode via a Python generator written for this submission; AI-agent assisted (Rio, for Abdududu). Rebuild byte-identical under pinned solc 0.8.37."
+  },
+  "limitations": "Equivalence covers success flag and exact success returndata; revert payloads/failure gas not compared. Well above the 4,000 hard bound. Local symbolic checker returned unknown under VM limits; hosted preflight is the arbiter."
+}
